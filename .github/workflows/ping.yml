@@ -1,0 +1,16 @@
+name: Ping Replit Bot
+on:
+  schedule:
+    - cron: '*/5 * * * *'  # Каждые 5 минут
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping my bot
+        run: |
+          echo "🔄 Начинаю пинг..."
+          curl -s "https://workspace.july4ch.repl.co" > /dev/null
+          echo "✅ Пинг отправлен в $(date)"
+          echo "Следующий пинг через 5 минут"
